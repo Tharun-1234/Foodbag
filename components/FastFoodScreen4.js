@@ -1,0 +1,130 @@
+import React, { useState } from "react";
+import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+
+const ChickenBiryaniCard = ({ navigation }) => {
+    const [quantity, setQuantity] = useState(1);
+    const pricePerItem = 140;
+    const totalPrice = quantity * pricePerItem;
+    const handleOrder = () => {
+        navigation.navigate("OrderScreen", { price: totalPrice, foodName: "Momos" });
+    };
+
+    return (
+        <ScrollView>
+            <View style={styles.container}>
+                <Image
+                    source={{
+                        uri: 'https://www.thespruceeats.com/thmb/UnVh_-znw7ikMUciZIx5sNqBtTU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/steamed-momos-wontons-1957616-hero-01-1c59e22bad0347daa8f0dfe12894bc3c.jpg'
+                    }}
+                    style={styles.image}
+                />
+                <Text style={styles.title}>Momos</Text>
+                <Text style={styles.rating}>4.4 <Text style={styles.grayText}>Rating</Text></Text>
+                <Text style={styles.description}>
+                    Momos are delicious, soft dumplings filled with a variety of
+                    savory stuffing, popular in Nepal, Tibet, and parts of India.
+                </Text>
+                <View style={styles.quantityContainer}>
+                    <TouchableOpacity onPress={() => setQuantity(quantity > 1 ? quantity - 1 : 1)}>
+
+                        <Text style={styles.quantityButton}>-</Text>
+                    </TouchableOpacity>
+                    <Text style={styles.quantityText}>{quantity}</Text>
+                    <TouchableOpacity onPress={() => setQuantity(quantity + 1)}>
+                        <Text style={styles.quantityButton}>+</Text>
+                    </TouchableOpacity>
+                </View>
+                <Text style={styles.price}>{totalPrice} Rs</Text>
+                <View style={styles.buttonContainer}>
+                    <TouchableOpacity style={styles.orderButton} onPress={handleOrder}>
+
+                        <Text style={styles.orderText}>Order</Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
+        </ScrollView>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        backgroundColor: "#fff",
+        borderRadius: 10,
+        padding: 16,
+        alignItems: "center",
+        shadowColor: "#000",
+        shadowOpacity: 0.1,
+        shadowRadius: 5,
+        elevation: 5,
+        height: "auto",  // or remove height entirely
+        minHeight: 670,
+    },
+    image: {
+        width: "100%",
+        height: 190,
+        borderRadius: 10,
+        marginBlockEnd: 20,
+        marginVertical: 30,
+    },
+    title: {
+        fontSize: 22,
+        fontWeight: "bold",
+        marginTop: 10,
+    },
+    rating: {
+        fontSize: 16,
+        color: "red",
+        marginTop: 4,
+    },
+    grayText: {
+        color: "gray",
+    },
+    description: {
+        fontSize: 18,
+        textAlign: "center",
+        marginVertical: 10,
+        fontFamily: 'inter',
+        color: 'rgba(0, 0, 0, 0.56)',
+    },
+    quantityContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginVertical: 10,
+    },
+    quantityButton: {
+        fontSize: 30,
+        fontWeight: "bold",
+        paddingHorizontal: 25,
+        color: "red",
+    },
+    quantityText: {
+        fontSize: 22,
+        fontWeight: "bold",
+        marginHorizontal: 10,
+    },
+    price: {
+        fontSize: 25,
+        fontWeight: "bold",
+        color: 'green',
+        marginEnd: 230,
+        marginVertical: 40,
+    },
+    buttonContainer: {
+        marginTop: 20,
+        width: "100%",
+        alignItems: "center",
+    },
+    orderButton: {
+        backgroundColor: "red",
+        paddingVertical: 7,
+        paddingHorizontal: 25,
+        borderRadius: 10,
+        marginVertical: 10,
+    },
+    orderText: {
+        color: "#fff",
+        fontSize: 22,
+        fontWeight: "bold",
+    },
+});
+export default ChickenBiryaniCard;
